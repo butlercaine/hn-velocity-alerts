@@ -1,0 +1,33 @@
+[project]
+name = "hn-velocity-alerts"
+version = "0.1.0"
+description = "Detect trending HackerNews stories and send velocity-based alerts"
+requires-python = ">=3.12"
+dependencies = [
+    "httpx[http2]",
+    "pydantic",
+    "python-dateutil",
+    "python-dotenv",
+    "structlog",
+    "tenacity",
+    "pyyaml",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "pytest-asyncio",
+    "pytest-cov",
+]
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["hn_alerts*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"

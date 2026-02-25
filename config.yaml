@@ -1,0 +1,35 @@
+# Cron examples:
+# Poll every 5 minutes:
+#   */5 * * * * cd ~/hn-alerts && python scripts/poll.py >> logs/cron.log 2>&1
+#
+# Digest every 6 hours:
+#   0 */6 * * * cd ~/hn-alerts && python scripts/digest.py >> logs/cron.log 2>&1
+
+polling:
+  interval_minutes: 5
+  concurrent_requests: 10
+  delay_ms: 100
+  max_story_age_hours: 48
+
+velocity:
+  smoothing_window: 6
+  benchmark_days: 7
+  threshold_multiplier: 1.5
+  outlier_multiplier: 3.0
+
+cold_start:
+  enabled: true
+  observation_days: 7
+  fixed_threshold:
+    score_velocity: 50
+    comment_velocity: 10
+
+email:
+  digest_interval_hours: 6
+  recipient: ""
+  smtp_host: ""
+  smtp_port: 587
+
+paths:
+  data_dir: "~/hn-alerts/data"
+  log_dir: "~/hn-alerts/logs"
